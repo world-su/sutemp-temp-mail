@@ -192,3 +192,16 @@ html.anim main>.card:nth-of-type(4){animation-delay:.18s}html.anim main>.card:nt
 button,.quicklinks a,.tabbar a,.chip{transition:transform .16s var(--spring),background .2s,color .2s,box-shadow .2s}
 button:active{transform:scale(.94)}
 @media(hover:hover) and (pointer:fine){.card{transition:box-shadow .3s var(--ease-out)}button:hover{transform:translateY(-1px)}button:active{transform:scale(.94)}}
+
+/* PWA install entry (footer, low-key, no popup) */
+.pwa-install{max-width:560px;margin:6px auto 0}
+.pwa-install summary{cursor:pointer;font-weight:600;color:var(--mut);list-style:none;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pwa-install summary::-webkit-details-marker{display:none}
+.pwa-install summary::after{content:"›";transition:transform .2s var(--ease-out);font-size:16px;line-height:1}
+.pwa-install[open] summary::after{transform:rotate(90deg)}
+.pwa-steps{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:6px;box-shadow:var(--shadow)}
+.pwa-steps p{margin:8px 0;font-size:14px}
+.pwa-ic{display:inline-block;width:16px;height:16px;vertical-align:-3px;color:var(--ac);font-weight:700;text-align:center}
+.pwa-btn{display:block;margin:12px auto 4px;padding:11px 26px;border-radius:980px;border:0;background:var(--ac);color:#fff;font-weight:700;font-size:15px}
+.pwa-btn[hidden]{display:none}
+@media print{.pwa-install{display:none!important}}
