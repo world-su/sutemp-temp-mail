@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发者 API — 邮闪 SuTemp 临时邮箱</title><meta name="description" content="邮闪 SuTemp 开发者 API：注册临时地址、拉收件箱、读邮件、附件、删除与销毁接口说明。">
+<meta name="keywords" content="临时邮箱,一次性邮箱,临时邮件,匿名邮箱,免注册邮箱,临时邮箱生成器,邮箱验证码接收,防垃圾邮箱,隐私邮箱,临时邮箱在线,免费临时邮箱,disposable email,temp mail,temporary email,throwaway email,anonymous email,fake email,email generator,10分钟邮箱,30分钟邮箱,1小时邮箱,临时收件箱,邮箱马甲,注册小号邮箱,验证码邮箱,临时邮箱地址,一次性邮件,临时邮箱网站,SuTemp,邮闪,world-su,临时邮箱工具,邮箱隐私保护,防骚扰邮箱,临时邮箱二维码,自定义临时邮箱,多邮箱管理,临时邮箱附件,临时邮箱刷新,临时邮箱删除,临时邮箱历史,暗黑模式邮箱,手机临时邮箱,电脑临时邮箱,在线收邮件,临时邮箱收信,匿名收信,临时邮箱域名,邮箱生成,随机邮箱,临时账号邮箱,测试邮箱,开发测试邮箱,临时邮箱API,邮箱一次性,短时邮箱,过期邮箱,临时邮箱安全,无注册邮箱,即用即弃邮箱,临时邮箱中文,临时邮箱免费使用,临时邮箱不限量,临时邮箱快速,临时邮箱稳定,临时邮箱收验证码,临时邮箱注册网站,保护真实邮箱,垃圾邮件防护,临时邮箱收件箱刷新,临时邮箱复制地址,临时邮箱自定义前缀,临时邮箱有效期,临时邮箱销毁,临时邮箱多地址切换,临时邮箱邮件详情,临时邮箱HTML邮件,临时邮箱纯文本,临时邮箱深色模式,临时邮箱响应式,临时邮箱SEO,临时邮箱工具站,个人工具站,邮箱工具,网络工具,隐私工具,匿名工具,临时邮箱服务,免费邮箱服务,在线邮箱工具,邮箱地址生成器,临时邮箱领取,临时邮箱开通,临时邮箱使用教程,临时邮箱推荐,临时邮箱哪个好,临时邮箱官网,临时邮箱入口,临时邮箱直达,临时邮箱最新">
+<link rel="canonical" href="https://flash.world-su.com/api.html">
+<meta property="og:title" content="开发者 API — 邮闪 SuTemp"><meta property="og:description" content="邮闪 SuTemp 开发者 API：注册临时地址、拉收件箱、读邮件、附件、删除与销毁接口说明。"><meta property="og:type" content="website"><meta property="og:url" content="https://flash.world-su.com/api.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="开发者 API — 邮闪 SuTemp"><meta name="twitter:description" content="邮闪 SuTemp 开发者 API：注册临时地址、拉收件箱、读邮件、附件、删除与销毁接口说明。"><meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23007aff'/%3E%3Cstop offset='1' stop-color='%23af52de'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='22' width='84' height='56' rx='14' fill='url(%23g)'/%3E%3Cpath d='M14 30 L50 58 L86 30' stroke='white' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/shared.css?v=20270102c"><script>(function(){try{var d=localStorage.sutempDark;if(d==="1"||(d==null&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()</script></head><body>
+<main><header class="topbar"><a class="brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#007aff"/><stop offset="1" stop-color="#af52de"/></linearGradient></defs><rect x="8" y="22" width="84" height="56" rx="14" fill="url(#lg)"/><path d="M14 30 L50 58 L86 30" stroke="white" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span><b>邮闪</b><small>SUTEMP · 临时邮箱</small></span></a><div class="iconrow"><button class="iconbtn" id="themeBtn" onclick="toggleDark()">深色</button></div></header><nav class="quicklinks" aria-label="站内导航"><a href="/">临时邮箱</a><a href="/guide.html">使用指南</a><a href="/faq.html">常见问题</a><a href="/api.html" class="on" aria-current="page">开发者 API</a><a href="/privacy.html">隐私</a></nav><div class="pagehead"><h1>开发者 API</h1><p class="mut">与网页同一套接口，注册、拉收件箱、批量删除。</p></div><section class="card">
+<p class="mut">与网页同一套接口，域名 <code>https://flash.world-su.com</code>，邮箱域 <code>tmp.world-su.com</code>。令牌 token 由调用方自选一串足够随机的字符串并保密，服务器只存哈希。</p>
+<h2>注册 / 续期地址</h2><pre>POST /api/register
+Content-Type: application/json
+{"local":"myprefix","token":"your-random-secret","mins":60}
+→ {"exp": 1234567890}</pre><p>mins 为有效分钟数（网页提供 10/30/60/1440）。同 local 同 token 再次调用即续期；已被他人占用返回错误。</p>
+<h2>拉收件箱</h2><pre>GET /api/inbox?local=myprefix&amp;token=your-random-secret
+→ {"exp":..., "mail":[{"id":"...","from":"...","subject":"...","preview":"...","date":..., "atts":0}]}</pre>
+<h2>读一封邮件</h2><pre>GET /api/mail?local=myprefix&amp;token=...&amp;id=邮件id
+→ {"from":"...","subject":"...","date":...,"text":"...","html":"...","attachments":[{"name":"...","size":123}]}</pre>
+<h2>下载附件</h2><pre>GET /api/att?local=myprefix&amp;token=...&amp;id=邮件id&amp;i=附件序号</pre>
+<h2>删除一封 / 销毁邮箱</h2><pre>POST /api/delete  {"local":"myprefix","token":"...","id":"邮件id"}
+POST /api/destroy {"local":"myprefix","token":"..."}</pre>
+<h2>在线试一试</h2><p>填一个前缀和自选令牌，直接在本页调用接口（令牌只在本机浏览器使用）：</p>
+<div class="row" style="justify-content:flex-start"><input id="tLocal" placeholder="前缀 local"><input id="tToken" placeholder="令牌 token（16位以上）"><button class="pri" onclick="tryApi('register')">注册/续期</button><button onclick="tryApi('inbox')">拉收件箱</button><button onclick="copyCurl()">复制 curl</button></div>
+<pre id="tOut">结果会显示在这里</pre>
+<h2>代码示例</h2><h3>curl</h3><pre>curl -X POST https://flash.world-su.com/api/register -H 'Content-Type: application/json' -d '{"local":"myprefix","token":"your-random-secret","mins":60}'
+curl 'https://flash.world-su.com/api/inbox?local=myprefix&amp;token=your-random-secret'</pre>
+<h3>JavaScript</h3><pre>await fetch('https://flash.world-su.com/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({local:'myprefix',token:'your-random-secret',mins:60})});
+const box=await (await fetch('https://flash.world-su.com/api/inbox?local=myprefix&amp;token=your-random-secret')).json();</pre>
+<h3>Python</h3><pre>import requests
+requests.post('https://flash.world-su.com/api/register',json={'local':'myprefix','token':'your-random-secret','mins':60})
+print(requests.get('https://flash.world-su.com/api/inbox',params={'local':'myprefix','token':'your-random-secret'}).json())</pre>
+<h2>批量删除</h2><pre>POST /api/delete-batch  {"local":"myprefix","token":"...","ids":["id1","id2"]}
+→ {"ok":true,"deleted":2}</pre>
+<h2>约定</h2><p>只收不发；到期自动销毁。轮询收件箱请保持克制（网页为 5 秒一次）。防滥用限流：同一 IP 每小时最多注册 30 次、同时有效地址最多 20 个、收件箱每分钟最多 60 次，超限返回 429。未注册或已过期地址的来信不予存储。不要把 token 写进公开代码或链接分享给他人。</p></section></main>
+<footer>邮闪 SuTemp · <a href="/">临时邮箱</a> · <a href="/guide.html">使用指南</a> · <a href="/faq.html">FAQ</a> · <a href="/api.html">API</a> · <a href="/privacy.html">隐私</a> · <a href="mailto:su@world-su.com?subject=%E9%82%AE%E9%97%AA%E6%BB%A5%E7%94%A8%E4%B8%BE%E6%8A%A5">滥用举报</a><br>更多项目：<a href="https://ip.world-su.com/" rel="noopener">IP镜</a> · <a href="https://world-su.com/" rel="noopener">Camp&amp;SWT Leader</a> · <a href="https://tools.world-su.com/" rel="noopener">工具岛</a></footer><nav class="tabbar" aria-label="底部导航"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>邮箱</span></a><a href="/guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>指南</span></a><a href="/faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg><span>FAQ</span></a><a href="/api.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>API</span></a><a href="/privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>隐私</span></a></nav>
+<script>
+async function tryApi(kind){const local=document.getElementById('tLocal').value.trim(),token=document.getElementById('tToken').value.trim(),out=document.getElementById('tOut');
+if(!local||token.length<16){out.textContent='前缀必填，令牌至少16位';return}
+out.textContent='请求中…';
+try{let r;if(kind==='register')r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({local,token,mins:60})});
+else r=await fetch('/api/inbox?local='+encodeURIComponent(local)+'&token='+encodeURIComponent(token));
+out.textContent=r.status+' '+JSON.stringify(await r.json(),null,2)}catch(e){out.textContent='请求失败 '+e}}
+function copyCurl(){const local=document.getElementById('tLocal').value.trim()||'myprefix',token=document.getElementById('tToken').value.trim()||'your-random-secret';
+navigator.clipboard.writeText("curl -X POST https://flash.world-su.com/api/register -H 'Content-Type: application/json' -d '{\"local\":\""+local+"\",\"token\":\""+token+"\",\"mins\":60}'").then(()=>{document.getElementById('tOut').textContent='curl 已复制'})}
+</script>
+<script src="/shared.js?v=20270102c"></script></body></html>

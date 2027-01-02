@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flash.world-su.com/sitemap.xml
